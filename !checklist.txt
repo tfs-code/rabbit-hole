@@ -8,10 +8,10 @@ PHASE 1 — CORE DATA LAYER
 [x] 4. Test the API is fetching real Reddit data
 
 PHASE 2 — BASIC UI
-[ ] 5. Build the PostCard component (title, author, votes, subreddit)
-[ ] 6. Build the PostList component (maps over posts from Redux)
-[ ] 7. Build the Header component (app name + search bar)
-[ ] 8. Wire everything into App.jsx with basic layout
+[x] 5. Build the PostCard component (title, author, votes, subreddit)
+[x] 6. Build the PostList component (maps over posts from Redux)
+[x] 7. Build the Header component (app name + search bar)
+[x] 8. Wire everything into App.jsx with basic layout
 
 PHASE 3 — SEARCH & FILTER
 [ ] 9.  Build the search Redux slice (src/features/search/searchSlice.js)
