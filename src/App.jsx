@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Routes, Route, useNavigate } from "react-router-dom";
 import { loadPosts } from "./features/posts/postsSlice";
 import {
     setQuery,
@@ -8,6 +9,7 @@ import {
 } from "./features/search/searchSlice";
 import Header from "./components/Header";
 import PostList from "./components/PostList";
+import PostDetail from "./pages/PostDetail";
 
 const SUBREDDITS = [
     { label: "🔥 Popular", value: "popular" },
@@ -19,11 +21,11 @@ const SUBREDDITS = [
     { label: "💬 AskReddit", value: "AskReddit" },
 ];
 
-function App() {
+function HomePage({ activeSubreddit, setActiveSubreddit, onPostClick }) {
     const dispatch = useDispatch();
     const { posts } = useSelector((state) => state.posts);
     const { query, isSearching } = useSelector((state) => state.search);
-    const [activeSubreddit, setActiveSubreddit] = useState("popular");
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     useEffect(() => {
         dispatch(loadPosts(activeSubreddit));
@@ -42,6 +44,58 @@ function App() {
         dispatch(setFilteredPosts(results));
     }, [query, posts, dispatch]);
 
+    const handleSubredditChange = (value) => {
+        dispatch(clearSearch());
+        setActiveSubreddit(value);
+        setSidebarOpen(false);
+    };
+
+    return (
+        <div className="layout">
+            <button
+                className="hamburger"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                aria-label="Toggle menu"
+            >
+                {sidebarOpen ? "✕" : "☰"}
+            </button>
+
+            <div
+                className={`sidebar-overlay ${sidebarOpen ? "open" : ""}`}
+                onClick={() => setSidebarOpen(false)}
+            />
+
+            <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+                <p className="sidebar-title">Categories</p>
+                {SUBREDDITS.map((sub) => (
+                    <button
+                        key={sub.value}
+                        className={`filter-btn ${activeSubreddit === sub.value && !isSearching ? "active" : ""}`}
+                        onClick={() => handleSubredditChange(sub.value)}
+                    >
+                        {sub.label}
+                    </button>
+                ))}
+            </aside>
+
+            <main className="feed">
+                {isSearching && (
+                    <p className="search-label">
+                        Results for "<strong>{query}</strong>"
+                    </p>
+                )}
+                <PostList onPostClick={onPostClick} />
+            </main>
+        </div>
+    );
+}
+
+function App() {
+    const dispatch = useDispatch();
+    const { query } = useSelector((state) => state.search);
+    const [activeSubreddit, setActiveSubreddit] = useState("popular");
+    const navigate = useNavigate();
+
     const handleSearch = useCallback(
         (value) => {
             dispatch(setQuery(value));
@@ -50,39 +104,28 @@ function App() {
     );
 
     const handlePostClick = (post) => {
-        console.log("clicked post:", post.title);
-    };
-
-    const handleSubredditChange = (value) => {
-        dispatch(clearSearch());
-        setActiveSubreddit(value);
+        navigate(`/r/${post.subreddit}/comments/${post.id}`);
     };
 
     return (
         <div className="app">
             <Header onSearch={handleSearch} searchQuery={query} />
-            <div className="layout">
-                <aside className="sidebar">
-                    <p className="sidebar-title">Categories</p>
-                    {SUBREDDITS.map((sub) => (
-                        <button
-                            key={sub.value}
-                            className={`filter-btn ${activeSubreddit === sub.value && !isSearching ? "active" : ""}`}
-                            onClick={() => handleSubredditChange(sub.value)}
-                        >
-                            {sub.label}
-                        </button>
-                    ))}
-                </aside>
-                <main className="feed">
-                    {isSearching && (
-                        <p className="search-label">
-                            Results for "<strong>{query}</strong>"
-                        </p>
-                    )}
-                    <PostList onPostClick={handlePostClick} />
-                </main>
-            </div>
+            <Routes>
+                <Route
+                    path="/"
+                    element={
+                        <HomePage
+                            activeSubreddit={activeSubreddit}
+                            setActiveSubreddit={setActiveSubreddit}
+                            onPostClick={handlePostClick}
+                        />
+                    }
+                />
+                <Route
+                    path="/r/:subreddit/comments/:postId"
+                    element={<PostDetail />}
+                />
+            </Routes>
         </div>
     );
 }

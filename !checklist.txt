@@ -14,14 +14,14 @@ PHASE 2 — BASIC UI
 [x] 8. Wire everything into App.jsx with basic layout
 
 PHASE 3 — SEARCH & FILTER
-[ ] 9.  Build the search Redux slice (src/features/search/searchSlice.js)
-[ ] 10. Connect search bar to Redux, filter posts in real time
-[ ] 11. Build the subreddit filter sidebar (predefined categories)
+[x] 9.  Build the search Redux slice (src/features/search/searchSlice.js)
+[x] 10. Connect search bar to Redux, filter posts in real time
+[x] 11. Build the subreddit filter sidebar (predefined categories)
 
 PHASE 4 — DETAIL VIEW
-[ ] 12. Build the comments Redux slice
-[ ] 13. Build the PostDetail page (full post + comments)
-[ ] 14. Add routing so clicking a post navigates to detail view
+[x] 12. Build the comments Redux slice
+[x] 13. Build the PostDetail page (full post + comments)
+[x] 14. Add routing so clicking a post navigates to detail view
 
 PHASE 5 — POLISH
 [ ] 15. Add loading skeletons and error states
