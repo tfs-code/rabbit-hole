@@ -1,14 +1,8 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { createSlice } from "@reduxjs/toolkit";
-
-const placeholderSlice = createSlice({
-    name: "placeholder",
-    initialState: {},
-    reducers: {},
-});
+import postsReducer from "../features/posts/postsSlice";
 
 export const store = configureStore({
     reducer: {
-        placeholder: placeholderSlice.reducer,
+        posts: postsReducer,
     },
 });
