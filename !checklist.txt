@@ -24,10 +24,10 @@ PHASE 4 — DETAIL VIEW
 [x] 14. Add routing so clicking a post navigates to detail view
 
 PHASE 5 — POLISH
-[ ] 15. Add loading skeletons and error states
-[ ] 16. Add animations and transitions
-[ ] 17. Make it fully responsive (mobile, tablet, desktop)
-[ ] 18. Design system — colours, typography, consistent spacing
+[x] 15. Add loading skeletons and error states
+[x] 16. Add animations and transitions
+[x] 17. Make it fully responsive (mobile, tablet, desktop)
+[x] 18. Design system — colours, typography, consistent spacing
 
 PHASE 6 — TESTING & DEPLOYMENT
 [ ] 19. Write unit tests with Jest + React Testing Library
