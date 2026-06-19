@@ -26,6 +26,7 @@ const postsSlice = createSlice({
             .addCase(loadPosts.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 state.posts = action.payload;
+                console.log("Posts loaded:", action.payload);
             })
             .addCase(loadPosts.rejected, (state, action) => {
                 state.status = "failed";
