@@ -1,6 +1,6 @@
 describe("RabbitHole App", () => {
     beforeEach(() => {
-        cy.visit("http://localhost:5173");
+        cy.visit("/");
     });
 
     it("loads the homepage and shows the header", () => {
